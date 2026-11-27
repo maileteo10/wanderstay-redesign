@@ -1763,3 +1763,4 @@ main > section.pad-sm:not(.amen):not(.vn-near-sec):not(.pick):not(.pr-quotes-sec
 .st-awards span{font:500 10px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 /* Amenities: show the full Pillow Bar graphic (text is part of the image) */
 .am-img img.contain{object-fit:contain;background:#fff;padding:10px}
+.st-portrait img[src*="deidre-mathis"]{object-position:65% 30%}
