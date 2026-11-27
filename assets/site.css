@@ -1678,3 +1678,38 @@ button.btn-line,button.btn-outline{background:transparent;font-family:var(--sans
   .post-cta .btn{width:100%}
   .post-side{grid-template-columns:1fr}
 }
+
+/* Deal cards: show the full offer graphic (text is baked in), never crop */
+.deal{grid-template-columns:1fr}
+.deal-img{min-height:0;aspect-ratio:1232/832;background:var(--cream-2)}
+.deal-img img{position:static;width:100%;height:100%;object-fit:contain;display:block}
+.deal.hot{grid-template-columns:1.15fr 1fr;align-items:center}
+.deal.hot .deal-img{align-self:stretch;aspect-ratio:auto;display:flex;align-items:center;background:var(--teal-ink)}
+.deal.hot .deal-img img{height:auto}
+@media (max-width:1024px){.deal.hot{grid-template-columns:1fr}.deal.hot .deal-img{aspect-ratio:1232/832}}
+
+/* =========================================================
+   HOME PROMO POP-UP
+   ========================================================= */
+.promo{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:24px;background:rgba(4,20,23,.78);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s var(--ease)}
+.promo[hidden]{display:none}
+.promo.open{opacity:1}
+.promo-box{position:relative;width:min(880px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:1.1fr 1fr;background:var(--cream);box-shadow:0 50px 100px -40px rgba(0,0,0,.7);transform:translateY(18px) scale(.98);transition:transform .45s var(--ease)}
+.promo.open .promo-box{transform:none}
+.promo-img{background:var(--teal-ink);display:flex;align-items:center}
+.promo-img img{width:100%;height:auto;display:block}
+.promo-body{padding:clamp(28px,3.5vw,44px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.promo-body h2{margin-top:2px}
+.promo-body p{font-size:15px;line-height:1.6}
+.promo-code{justify-content:center;width:100%}
+.promo-body .btn{width:100%}
+.promo-no{background:none;border:0;padding:4px;cursor:pointer;font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);align-self:center}
+.promo-no:hover{color:var(--teal)}
+.promo-x{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(4,37,41,.75);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.promo-x:hover{background:var(--gold);color:var(--teal-ink)}
+@media (max-width:720px){
+  .promo{padding:14px;align-items:end}
+  .promo-box{grid-template-columns:1fr;max-height:calc(100vh - 28px)}
+  .promo-body{padding:22px 20px 24px;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){.promo,.promo-box{transition:none}}

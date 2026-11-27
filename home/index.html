@@ -554,6 +554,22 @@
   </div>
 </div>
 
+<!-- Black Friday pop-up (opens 5s after load, like the live site's Elementor pop-up) -->
+<div class="promo" id="promo" role="dialog" aria-modal="true" aria-labelledby="promoT" hidden>
+  <div class="promo-box">
+    <button class="promo-x" id="promoX" aria-label="Close offer">×</button>
+    <div class="promo-img"><img src="../assets/img/deals/deal-black-friday.webp" width="1232" height="832" alt="Black Friday: 30% off your entire stay with promo code BLACKFRIDAY30, November 27 to December 1, 2026" loading="lazy"></div>
+    <div class="promo-body">
+      <span class="eyebrow">Black Friday · Book Direct</span>
+      <h2 class="h-md" id="promoT">30% off your <em class="gold">entire stay</em></h2>
+      <p>Use code BLACKFRIDAY30 when you book direct. Ends Dec 1 at 11:59pm CST.</p>
+      <button class="code promo-code" data-code="BLACKFRIDAY30" type="button"><span>Tap to copy</span><strong>BLACKFRIDAY30</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button>
+      <a class="btn btn-gold" href="https://hotels.cloudbeds.com/reservation/Yasy9X">Book Your Stay <svg><use href="#i-arrow"/></svg></a>
+      <button class="promo-no" id="promoNo" type="button">No thanks</button>
+    </div>
+  </div>
+</div>
+
 <!-- Room video lightbox -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Room video">
   <button class="lb-x" id="lbx" aria-label="Close">×</button>
@@ -613,6 +629,40 @@ const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySel
 function go(i){si=i;slides.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i))}
 dots.forEach((d,i)=>d.onclick=()=>{go(i);clearInterval(timer);timer=setInterval(()=>go((si+1)%slides.length),6500)});
 timer=setInterval(()=>go((si+1)%slides.length),6500);
+
+/* ===== Black Friday pop-up: 5s after load, once per visit, never after the offer ends ===== */
+(function(){
+  const promo=document.getElementById('promo');if(!promo)return;
+  const ENDS=Date.parse('2026-12-02T05:59:00Z'); /* Dec 1, 11:59pm CST */
+  let seen=false;try{seen=sessionStorage.getItem('ws-promo')==='1'}catch(e){}
+  if(seen||Date.now()>ENDS)return;
+  let lastFocus=null;
+  function busy(){return document.getElementById('lb').classList.contains('open')||document.getElementById('mnav').classList.contains('open')}
+  function open(){
+    if(busy()){setTimeout(open,3000);return}  /* don't interrupt a room video or the mobile menu */
+    lastFocus=document.activeElement;
+    promo.hidden=false;requestAnimationFrame(()=>promo.classList.add('open'));
+    document.body.style.overflow='hidden';
+    document.getElementById('promoX').focus();
+    try{sessionStorage.setItem('ws-promo','1')}catch(e){}
+  }
+  function close(){
+    promo.classList.remove('open');document.body.style.overflow='';
+    setTimeout(()=>{promo.hidden=true},350);
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  document.getElementById('promoX').onclick=close;
+  document.getElementById('promoNo').onclick=close;
+  promo.addEventListener('click',e=>{if(e.target===promo)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&promo.classList.contains('open'))close()});
+  const code=promo.querySelector('.promo-code');
+  code.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(code.dataset.code)}catch(e){}
+    const l=code.querySelector('span');code.classList.add('copied');l.textContent='Copied!';
+    setTimeout(()=>{code.classList.remove('copied');l.textContent='Tap to copy'},1800);
+  });
+  setTimeout(open,5000);
+})();
 </script>
 </body>
 </html>
