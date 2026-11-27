@@ -3,21 +3,6 @@
    Every block checks its elements exist, so pages can omit any of them.
    ========================================================= */
 
-/* ===== Font comparison (prototype only — remove once final) ===== */
-(function(){
-  const pick=document.getElementById('fontpick');
-  let f='fraunces'; /* client's chosen default */
-  try{f=new URLSearchParams(location.search).get('font')||f}catch(e){}
-  document.documentElement.dataset.font=f;
-  if(!pick)return;
-  function set(v){
-    document.documentElement.dataset.font=v;
-    pick.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.font===v));
-  }
-  pick.querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.font));
-  set(f);
-})();
-
 /* ===== Room data (photos/videos mapped from the live Rooms + Gallery pages) ===== */
 const U='https://wanderstayboutiquehotel.com/wp-content/uploads/';
 const V=n=>U+'2026/10/'+n;

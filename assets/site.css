@@ -18,7 +18,7 @@
   --ink:#0F0F0D;
   --line:rgba(10,71,80,.14);
   --line-light:rgba(255,255,255,.18);
-  --serif:"Cormorant Garamond", Georgia, serif;
+  --serif:"Fraunces", Georgia, serif;
   --hw:300; /* headline weight — changes per font pairing */
   --sans:"Jost", system-ui, sans-serif;
   --wrap:1280px;
@@ -427,20 +427,10 @@ section{position:relative}
 .sticky .from b{font:400 26px var(--serif);color:var(--teal)}
 .sticky .btn{height:48px}
 
-/* ---------- Font pairings (prototype comparison — remove once chosen) ---------- */
-html[data-font="bodoni"]{--serif:"Bodoni Moda", Didot, Georgia, serif;--hw:400}
-html[data-font="bodoni"] h1,html[data-font="bodoni"] h2{letter-spacing:-.025em;line-height:1.04}
-html[data-font="bodoni"] .hero h1{font-size:clamp(36px,4.3vw,64px)}
-html[data-font="bodoni"] .h-lg{font-size:clamp(32px,4.4vw,56px)}
-html[data-font="bodoni"] .h-xl{font-size:clamp(40px,6.2vw,84px)}
-html[data-font="fraunces"]{--serif:"Fraunces", Georgia, serif;--hw:300}
-html[data-font="fraunces"] h1,html[data-font="fraunces"] h2,html[data-font="fraunces"] h3{font-variation-settings:"opsz" 144,"SOFT" 50;letter-spacing:-.02em}
-html[data-font="fraunces"] .hero h1{font-size:clamp(38px,4.5vw,66px)}
-html[data-font="fraunces"] .h-lg{font-size:clamp(32px,4.6vw,58px)}
-.fontpick{position:fixed;left:16px;bottom:88px;z-index:45;display:flex;align-items:center;gap:4px;background:rgba(4,37,41,.92);backdrop-filter:blur(6px);padding:6px;border-radius:40px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
-.fontpick span{color:rgba(255,255,255,.55);padding:0 8px 0 10px}
-.fontpick button{border:0;background:none;color:#fff;padding:9px 12px;border-radius:30px;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
-.fontpick button.on{background:var(--gold);color:var(--teal-ink)}
+/* ---------- Fraunces display settings ---------- */
+h1,h2,h3{font-variation-settings:"opsz" 144,"SOFT" 50;letter-spacing:-.02em}
+.hero h1{font-size:clamp(38px,4.5vw,66px)}
+.h-lg{font-size:clamp(32px,4.6vw,58px)}
 
 /* Reveal */
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -656,10 +646,6 @@ html[data-font="fraunces"] .h-lg{font-size:clamp(32px,4.6vw,58px)}
   .sticky .right{width:100%;gap:10px}
   .sticky .btn{flex:1;height:46px}
   .sticky .call{flex:none;width:46px;padding:0}
-  .fontpick{left:12px;bottom:76px;font-size:9px}
-  .fontpick span{padding:6px 8px;cursor:pointer;color:#fff;font:italic 400 16px/1 var(--serif);letter-spacing:0;text-transform:none}
-  .fontpick:not(.open) button{display:none}
-  .fontpick button{padding:8px 10px}
 
   /* lightbox */
   .lb{padding:0}
