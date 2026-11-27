@@ -130,7 +130,7 @@
 <main id="top">
 
 <!-- ============ HERO ============ -->
-<section class="hero">
+<section class="hero v-a">
   <div class="hero-media">
     <img src="https://wanderstayboutiquehotel.com/wp-content/uploads/2026/05/hp-1.webp" alt="The Wanderstay lobby lounge with blue velvet sofas and a gallery wall">
     <video id="heroVid" muted loop playsinline preload="none" poster="https://wanderstayboutiquehotel.com/wp-content/uploads/2026/05/hp-1.webp"
@@ -617,6 +617,7 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
 }));
 
 /* ===== Hero video: desktop & decent connections only ===== */
+(function(){const v=new URLSearchParams(location.search).get('hero');if(/^[abc]$/.test(v||'')){const h=document.querySelector('.hero');h.classList.remove('v-a');h.classList.add('v-'+v)}})();
 const hv=document.getElementById('heroVid');
 const saveData=navigator.connection&&navigator.connection.saveData;
 if(hv&&innerWidth>768&&!saveData&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
