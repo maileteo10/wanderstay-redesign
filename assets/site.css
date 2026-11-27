@@ -1761,3 +1761,5 @@ main > section.pad-sm:not(.amen):not(.vn-near-sec):not(.pick):not(.pr-quotes-sec
 .st-awards li::before{content:"★";grid-row:span 2;font-size:22px;color:var(--gold);text-align:center}
 .st-awards strong{font:400 19px/1.25 var(--serif);color:var(--teal)}
 .st-awards span{font:500 10px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+/* Amenities: show the full Pillow Bar graphic (text is part of the image) */
+.am-img img.contain{object-fit:contain;background:#fff;padding:10px}
