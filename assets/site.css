@@ -1747,3 +1747,11 @@ main > section.pad-sm:not(.amen):not(.vn-near-sec):not(.pick):not(.pr-quotes-sec
   .hero-panel{padding:22px 18px;backdrop-filter:blur(4px)}
   .ftr .logo-img{width:88px;height:88px}
 }
+/* Hero panel: never let the buttons push the panel wider than the screen */
+.hero-panel{min-width:0;box-sizing:border-box;width:100%}
+.hero-panel .hero-row{grid-template-columns:minmax(0,1fr)}
+@media (max-width:720px){
+  .hero-panel .hero-btns{grid-template-columns:1fr}
+  .hero-panel .hero-btns .btn{white-space:normal;text-align:center}
+  .hero-panel .eyebrow{letter-spacing:.18em}
+}
