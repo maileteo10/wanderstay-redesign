@@ -1713,3 +1713,37 @@ button.btn-line,button.btn-outline{background:transparent;font-family:var(--sans
   .promo-body{padding:22px 20px 24px;gap:12px}
 }
 @media (prefers-reduced-motion:reduce){.promo,.promo-box{transition:none}}
+
+/* =========================================================
+   CLIENT ROUND 1 (Deidre): logo, hero panel, centered top bar, framed light sections
+   ========================================================= */
+/* 1. Real logo (round badge) */
+.logo-img{display:block;width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 6px 18px -8px rgba(0,0,0,.45);transition:width .3s,height .3s}
+.hdr.fixed .logo-img{width:56px;height:56px}
+.mnav .logo-img{width:56px;height:56px}
+.ftr .logo-img{width:110px;height:110px;margin-bottom:14px;box-shadow:none;border:1px solid var(--line)}
+.ftr .logo{gap:0}
+
+/* 1. Panel behind the home hero text so it reads over the photo */
+.hero-panel{max-width:860px;padding:clamp(26px,3.2vw,46px);background:rgba(4,37,41,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(228,199,102,.45);box-shadow:inset 0 0 0 6px rgba(4,37,41,.35),inset 0 0 0 7px rgba(228,199,102,.18)}
+.hero-panel h1{margin-top:18px}
+.hero-panel .hero-row{grid-template-columns:1fr;gap:26px}
+.hero-panel .hero-chips{margin-top:22px}
+
+/* 2. Top bar: perks centered */
+.hdr-top .wrap{justify-content:center}
+.hdr-top .contact{display:none}
+
+/* 3. Thin gold frame around sections on the light background */
+main > section.pad:not(.rooms):not(.amen):not(.bo-who-sec)::before,
+main > section.pad-sm:not(.amen):not(.vn-near-sec):not(.pick):not(.pr-quotes-sec)::before{content:"";position:absolute;inset:clamp(10px,1.6vw,22px);border:1px solid rgba(201,162,39,.38);pointer-events:none}
+
+@media (max-width:1024px){
+  .logo-img{width:60px;height:60px}
+}
+@media (max-width:720px){
+  .logo-img,.hdr.fixed .logo-img{width:48px;height:48px}
+  .hdr-top{display:none}
+  .hero-panel{padding:22px 18px;backdrop-filter:blur(4px)}
+  .ftr .logo-img{width:88px;height:88px}
+}

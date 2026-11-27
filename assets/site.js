@@ -9,16 +9,16 @@ const V=n=>U+'2026/10/'+n;
 const QUEEN=['Sleeps 2','Queen bed','Private ensuite with towel warmer','43" Smart TV','Plush robe & slippers'];
 const SUITE=['Sleeps 4','Queen bed + queen pullout sofa','2 private ensuite bathrooms','Two 43" Smart TVs','Separated by a door'];
 const ROOMS=[
- {id:'safari-escape',n:'Safari Escape',c:'king',cat:'Spacious King Room',m:'Our only king room — and the only room with a private bathtub.',img:'2026/10/r26.webp',v:'Video__7_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',size:'big',flag:'Most Requested',f:['Sleeps 2','King sized bed','Ensuite bathroom with bathtub','43" Smart TV','Plush robe & slippers']},
- {id:'black-white-art',n:'Black & White Art Room',c:'queen',cat:'Cozy Small Room',m:'Sleeps 2 · Queen Bed · Ensuite',img:'2026/10/room-1.webp',v:'Video-1-520-Sampson-St-Houston-TX-77003-optimized.mp4',f:QUEEN},
- {id:'green-garden',n:'My Green, Green Garden',c:'queen',cat:'Cozy Small Room',m:'Sleeps 2 · Queen Bed · Ensuite',img:'2026/10/r13.webp',v:'Video__2_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',f:QUEEN},
- {id:'music-to-my-ears',n:'Music To My Ears',c:'suite',cat:'Double Queen Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/1-1.webp',v:'Video__6_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',size:'wide',f:SUITE},
- {id:'h-town-sports',n:'H-Town Sports Room',c:'queen',cat:'Cozy Small Room',m:'Sleeps 2 · Queen Bed · Ensuite',img:'2026/10/r17.webp',v:'Video__3_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',f:QUEEN},
- {id:'welcome-to-hollywood',n:'Welcome To Hollywood',c:'queen',cat:'Cozy Small Room',m:'Sleeps 2 · Queen Bed · Ensuite',img:'2026/10/4-web-or-mls-Sampson-St-Wide-61.jpg',v:'Video__4_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',f:QUEEN},
- {id:'ocean-getaway',n:'Ocean Getaway',c:'suite',cat:'Double Queen Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/3-1.webp',v:'Video__5_-_520_Sampson_St__Houston__TX_77003-optimized-1.mp4',size:'wide',f:SUITE},
- {id:'desert-vibes',n:'Desert Vibes',c:'suite',cat:'Double Queen Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/r34.webp',v:'Video__8_-_520_Sampson_St__Houston__TX_77003_1-optimized.mp4',f:SUITE},
- {id:'wander-room',n:'Wander Room Suite',c:'suite',cat:'Double Queen Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/r8.webp',v:'Video__10_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',f:SUITE},
- {id:'mountain-views',n:'Mountain Views Suite',c:'suite',cat:'Double Queen Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/4.webp',v:'Video__9_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',size:'wide',f:SUITE},
+ {id:'safari-escape',n:'Safari Escape',c:'king',cat:'King Room',m:'Our only king room — and the only room with a private bathtub.',img:'2026/10/r26.webp',v:'Video__7_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',size:'big',flag:'Most Requested',f:['Sleeps 2','King sized bed','Ensuite bathroom with bathtub','43" Smart TV','Plush robe & slippers']},
+ {id:'black-white-art',n:'Black & White Art Room',c:'queen',cat:'Cozy Queen Room',m:'Sleeps 2 · Queen Bed · Ensuite',img:'2026/10/room-1.webp',v:'Video-1-520-Sampson-St-Houston-TX-77003-optimized.mp4',f:QUEEN},
+ {id:'green-garden',n:'My Green, Green Garden',c:'queen',cat:'Cozy Queen Room',m:'Sleeps 2 · Queen Bed · Ensuite',img:'2026/10/r13.webp',v:'Video__2_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',f:QUEEN},
+ {id:'music-to-my-ears',n:'Music To My Ears',c:'suite',cat:'Double Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/1-1.webp',v:'Video__6_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',size:'wide',f:SUITE},
+ {id:'h-town-sports',n:'Houston Sports Team Room',c:'queen',cat:'Cozy Queen Room',m:'Sleeps 2 · Queen Bed · Ensuite',img:'2026/10/r17.webp',v:'Video__3_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',f:QUEEN},
+ {id:'welcome-to-hollywood',n:'Welcome To Hollywood',c:'queen',cat:'Cozy Queen Room',m:'Sleeps 2 · Queen Bed · Ensuite',img:'2026/10/4-web-or-mls-Sampson-St-Wide-61.jpg',v:'Video__4_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',f:QUEEN},
+ {id:'ocean-getaway',n:'Ocean Getaway',c:'suite',cat:'Double Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/3-1.webp',v:'Video__5_-_520_Sampson_St__Houston__TX_77003-optimized-1.mp4',size:'wide',f:SUITE},
+ {id:'desert-vibes',n:'Desert Vibes',c:'suite',cat:'Double Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/r34.webp',v:'Video__8_-_520_Sampson_St__Houston__TX_77003_1-optimized.mp4',f:SUITE},
+ {id:'wander-room',n:'Wander Room Suite',c:'suite',cat:'Double Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/r8.webp',v:'Video__10_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',f:SUITE},
+ {id:'mountain-views',n:'Mountain Views Suite',c:'suite',cat:'Double Suite',m:'2 Ensuites · Queen Bed + Pullout Sofa',img:'2026/10/4.webp',v:'Video__9_-_520_Sampson_St__Houston__TX_77003-optimized.mp4',size:'wide',f:SUITE},
 ];
 const ROOM=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
 
